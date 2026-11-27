@@ -1,12 +1,16 @@
 ---
 layout: post
-title: "mise, Alone"
-date: 2026-11-27 11:32:56 -0800
+title: mise, Alone
+date: 2026-11-27 11:32:56.000000000 -08:00
 categories:
 - unix
 - mise
 - postgres
-excerpt_separator: <!-- more -->
+excerpt_separator: "<!-- more -->"
+syndicated:
+- platform: bluesky
+  url: https://bsky.app/profile/ylan.segal-family.com/post/3n3d22efjjg2i
+  date: '2026-11-27 12:35:36 -0800'
 ---
 
 I previously wrote about using [asdf and direnv together][asdf-direnv-post] to manage my project dependencies and a [per-project postgres version][per-postgres]. I've now switched both to [mise][mise].
