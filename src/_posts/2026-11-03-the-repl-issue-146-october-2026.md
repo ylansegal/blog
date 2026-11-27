@@ -4,7 +4,7 @@ title: 'The REPL: Issue 146 - October 2026'
 date: 2026-11-03 14:50:53 -0800
 categories:
 - ruby
-- machine learning
+- machine_learning
 excerpt_separator: "<!-- more -->"
 ---
 
