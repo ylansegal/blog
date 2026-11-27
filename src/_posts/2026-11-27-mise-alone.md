@@ -9,13 +9,15 @@ categories:
 excerpt_separator: <!-- more -->
 ---
 
-I previously wrote about using [asdf and direnv together][asdf-direnv-post] to manage my project dependencies, and a [per-project postgres version][per-postgres]. I've now switched both to [mise][mise].
+I previously wrote about using [asdf and direnv together][asdf-direnv-post] to manage my project dependencies and a [per-project postgres version][per-postgres]. I've now switched both to [mise][mise].
 
-`mise` is a relative newcomer in the dev tooling space, and it aims to do much more than what `asdf` and `direnv` did. I'm only using it where I need it, but so far I've found it delightful.
+`mise` is a relative newcomer in the dev tooling space, and it aims to do much more than `asdf` and `direnv` did. I only use it where I need it, but so far I've found it delightful.
+
+<!-- more -->
 
 ## Tool Versions
 
-My global `mise` configuration is pretty small. I set a `ruby` and `node` version so a few global executables work as expected, and configure idiomatic version files, which are still around in some of my projects (e.g. `.ruby-version`, `.nvmrc`):
+My global `mise` configuration is small. I set `ruby` and `node` versions so a few global executables work, and enable idiomatic version files, which some of my projects still use (e.g. `.ruby-version`, `.nvmrc`):
 
 
 ```toml
@@ -37,11 +39,11 @@ postgres 16.4
 nodejs 24.15.0
 ```
 
-The `.tool-versions` files are read by `mise` exactly like `asdf` did before, and I prefer them to the idiomatic versions.
+`mise` reads `.tool-versions` files exactly as `asdf` did, and I prefer them to idiomatic version files.
 
 ## Environment Loading
 
-Most of my projects also rely on loading `.env`, maybe setting a path, and watching for changes. To accomplish that with `mise`, without having to check in a file that most others in my team don't need, I'm using a `mise.local.toml` file that is globally gitignored: It's meant to apply to me alone. If a `mise.toml` file is ever added to the project, I would need to evaluate which parts of `mise.local.toml` I'd still need.
+Most of my projects also load a `.env` file, sometimes add a directory to the `PATH`, and watch for changes. To do that without checking in a file my teammates don't need, I use a globally gitignored `mise.local.toml`. It applies to me alone. If a project ever adds a `mise.toml`, I'll check which parts of `mise.local.toml` I still need.
 
 
 ```toml
@@ -55,7 +57,7 @@ patterns = [".env"]
 run = "true"
 ```
 
-When configuring the `[env]` section, `mise` will not reload the `.env` when it changes. I like reloading on `.env` changes, and the `[[watch_files]]` section does that. The `run = "true"` is needed, because `mise` expects a run command or a task to be specified to run when a watched file changes. Reloading the environment doesn't really need a command, thus running `true` is a no-op.
+On its own, the `[env]` section doesn't reload `.env` when it changes. I want it to, and the `[[watch_files]]` section takes care of that. The `run = "true"` is there because `mise` expects a command or a task to run when a watched file changes. Reloading the environment doesn't need one, so `true` serves as a no-op.
 
 ## Per-project Postgres
 
@@ -98,7 +100,7 @@ The `tools = true` on `_.source` puts the mise-managed tools on the `PATH` while
 
 ## Conclusion
 
-Moving my configuration from `asdf` and `direnv` to `mise` has been relatively easy. `mise` has lots more features that I haven't explored, and some that have delighted me right away, like pre-built ruby binaries which make installation much faster.
+Moving my configuration from `asdf` and `direnv` to `mise` has been relatively easy. `mise` has many more features I haven't explored, and some that delighted me right away, like pre-built ruby binaries that make installation much faster.
 
 [per-postgres]: {% post_url 2021-07-23-per-project-postgres-with-asdf-and-direnv %}
 [asdf-direnv-post]: {% post_url 2022-12-01-asdf,-direnv-together %}
