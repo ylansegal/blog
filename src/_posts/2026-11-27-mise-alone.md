@@ -13,8 +13,6 @@ I previously wrote about using [asdf and direnv together][asdf-direnv-post] to m
 
 `mise` is a relative newcomer in the dev tooling space, and it aims to do much more than `asdf` and `direnv` did. I only use it where I need it, but so far I've found it delightful.
 
-<!-- more -->
-
 ## Tool Versions
 
 My global `mise` configuration is small. I set `ruby` and `node` versions so a few global executables work, and enable idiomatic version files, which some of my projects still use (e.g. `.ruby-version`, `.nvmrc`):
