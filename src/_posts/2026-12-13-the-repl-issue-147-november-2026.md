@@ -1,12 +1,16 @@
 ---
 layout: post
 title: 'The REPL: Issue 147 - November 2026'
-date: 2026-12-14 16:45:23 -0800
+date: 2026-12-14 16:45:23.000000000 -08:00
 categories:
 - web
 - writing
 - postgres
 excerpt_separator: "<!-- more -->"
+syndicated:
+- platform: bluesky
+  url: https://bsky.app/profile/ylan.segal-family.com/post/3n4oawmapf52d
+  date: '2026-12-14 17:03:15 -0800'
 ---
 
 ### [Introducing Adaptive Dark Mode](https://webkit.org/blog/18541/introducing-adaptive-dark-mode/)
