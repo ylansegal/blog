@@ -115,15 +115,36 @@ class BlogPost
     @content.strip[0..200].gsub(/\s\w+\s*$/, '...')
   end
 
+  def link_headings
+    @content.scan(/^#+\s*\[([^\]]+)\]\([^)]+\)/).flatten
+  end
+
+  def build_link_list_post
+    items = link_headings
+    shown = items.size
+
+    loop do
+      lines = items.first(shown).map { |item| "• #{item}" }
+      remaining = items.size - shown
+      lines << "…and #{remaining} more" if remaining.positive?
+      text = "#{title}\n\n#{lines.join("\n")}\n\n#{url}"
+      return text if text.length <= MAX_POST_LENGTH || shown.zero?
+
+      shown -= 1
+    end
+  end
+
   def build_bluesky_post
+    @excerpt_dropped = false
+    return build_link_list_post if !@front_matter["syndication_excerpt"] && link_headings.size > 1
+
     # Format: Title + link (or excerpt + link for longer posts)
     post_text = "#{title}\n\n#{url}"
-    @excerpt_dropped = false
 
     # If we have room, add excerpt
     if post_text.length < MAX_POST_LENGTH - 50
       excerpt_text = excerpt.gsub(/\[([^\]]+)\]\([^\)]+\)/, '\1') # Strip markdown links
-      excerpt_text = excerpt_text.gsub(/[#*_`]/, '') # Strip markdown formatting
+      excerpt_text = excerpt_text.gsub(/[#*_`]/, '').strip # Strip markdown formatting
 
       test_text = "#{title}\n\n#{excerpt_text}\n\n#{url}"
       if test_text.length <= MAX_POST_LENGTH
